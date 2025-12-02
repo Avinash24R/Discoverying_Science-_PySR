@@ -1,0 +1,7 @@
+/outputs
+/venv
+/data
+/notebook
+
+/__pycache__
+*.pyc
