@@ -17,10 +17,15 @@ This serves as a **minimal reproducible pipeline** of modern scientific AI syste
 
 ## 📌 1. Physical System
 We simulate a classic **spring–mass oscillator**:
-
+```
 \[
 m \frac{d^2 x}{dt^2} = -kx
 \]
+```
+Where:
+- \(m\) = mass
+- \(k\) = spring constant
+- \(x(t)\) = position over time
 
 This system generates smooth sinusoidal motion.
 
@@ -28,22 +33,26 @@ This system generates smooth sinusoidal motion.
 
 ## 📌 2. True Formula for Velocity
 Velocity is defined as:
-
+```
 \[
 v(t) = \frac{dx}{dt}
 \]
+```
 
 However, since we only have discrete numerical samples, we use:
 
 ### ⭐ Central Difference Approximation  
+```
 \[
 v(t) \approx \frac{x(t + dt) - x(t - dt)}{2dt}
 \]
+```
 
 If the simulation uses:
 dt = 0.01
 
 ## Project Structure
+```
 AI_newton/
 │
 ├── data/
@@ -59,7 +68,7 @@ AI_newton/
 │   └── run_velocity_test.py
 │
 └── README.md
-
+```
 
 ---
 
@@ -69,11 +78,11 @@ AI_newton/
 
 ####  integrate_euler(f, y0, t)
 A simple Euler integrator for solving ODEs:
-
+```
 \[
 \frac{dy}{dt} = f(y, t)
 \]
-
+```
 Used to simulate the spring–mass system.
 
 **Inputs:**  
@@ -88,11 +97,11 @@ Used to simulate the spring–mass system.
 
 ####  `spring_mass_data(m, k, x0, v0, dt, noise_std)`
 Creates synthetic data using:
-
+```
 \[
 m x'' = -kx
 \]
-
+```
 **Returns:**
 
 ```python
@@ -108,10 +117,11 @@ m x'' = -kx
 1. central_difference(y, t)
 
 Computes numerical derivative:
-
+```
 \[
 dy/dt 
 \]
+```
 
 Uses NumPy’s gradient().
 
@@ -141,9 +151,9 @@ x2	time step
 run_pysr(X, y, niter)
 
 Runs the PySR symbolic regression engine to find a symbolic formula relating:
-
+```
 \[y = f(x_0, x_1, dt)\]
-
+```
 
 ### src/verify.py
 
@@ -215,8 +225,6 @@ python scripts/run_velocity_test.py
 ```
 
 You will see symbolic equations and the best detected law.
----
-
 ## Conclusion
 
 This project demonstrates that:
