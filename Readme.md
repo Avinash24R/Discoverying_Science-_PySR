@@ -13,7 +13,7 @@ This serves as a **minimal reproducible pipeline** of modern scientific AI syste
 
 ---
 
-# 🧪 Physics Background
+#  Physics Background
 
 ## 📌 1. Physical System
 We simulate a classic **spring–mass oscillator**:
@@ -63,13 +63,11 @@ AI_newton/
 
 ---
 
-# 🧩 Functions Explained
+##  Functions Explained
 
-## -----------------------------------------
-##  `data/synthetic.py`
-## -----------------------------------------
+###  data/synthetic.py
 
-###  `integrate_euler(f, y0, t)`
+####  integrate_euler(f, y0, t)
 A simple Euler integrator for solving ODEs:
 
 \[
@@ -88,7 +86,7 @@ Used to simulate the spring–mass system.
 
 ---
 
-###  `spring_mass_data(m, k, x0, v0, dt, noise_std)`
+####  `spring_mass_data(m, k, x0, v0, dt, noise_std)`
 Creates synthetic data using:
 
 \[
@@ -105,18 +103,15 @@ m x'' = -kx
 }
 ```
 
------------------------------------------
  src/preprocess.py
------------------------------------------
- 1. central_difference(y, t)
+
+1. central_difference(y, t)
 
 Computes numerical derivative:
 
 \[
 dy/dt 
 \]
-	​
-
 
 Uses NumPy’s gradient().
 
@@ -139,17 +134,19 @@ Feature	Meaning
 x0	previous position
 x1	next position
 x2	time step
------------------------------------------
-🔹 src/sr_run.py
------------------------------------------
- run_pysr(X, y, niter)
+
+
+### src/sr_run.py
+
+run_pysr(X, y, niter)
 
 Runs the PySR symbolic regression engine to find a symbolic formula relating:
 
 \[y = f(x_0, x_1, dt)\]
------------------------------------------
-🔹 src/verify.py
------------------------------------------
+
+
+### src/verify.py
+
  compute_residuals(expr_str, X, y, var_names)
 
 Evaluates the discovered symbolic formula on real data.
@@ -168,9 +165,7 @@ Steps:
 
 Used to verify correctness of symbolic formula.
 
------------------------------------------
-🔹 scripts/run_velocity_test.py
------------------------------------------
+### scripts/run_velocity_test.py
 
 This is the main experiment script.
 
@@ -192,44 +187,37 @@ Pipeline Steps:
     
 The script outputs:
 
-✔ All discovered equations
-✔ The simplest correct one
-✔ MSE error
+ All discovered equations
+
+ The simplest correct one
+
+ MSE error
 
 Example output:
 
 Best equation: (x1 - x0) * 50.000004
 Test MSE: 7e-15
 
-
 The velocity is the symmetric finite difference derivative of position.
 
 ## How to Run the Project
+
 1. Install dependencies
-pip install pysr sympy numpy pandas matplotlib
-
-
+```
+pip install pysr sympy numpy pandas scipy
+```
+Note:
 PySR will automatically install Julia.
 
 2. Run the experiment
+```
 python scripts/run_velocity_test.py
-
+```
 
 You will see symbolic equations and the best detected law.
+---
 
-Why This Works (AI-Newton Style Reasoning)
-
-Symbolic regression + finite differences let the program:
-
-✔ Detect consistent patterns
-✔ Search candidate equations
-✔ Prefer simple explanations (Occam’s Razor)
-✔ Verify using numeric residuals
-✔ Select physically meaningful equations
-
-This small pipeline replicates the concept discovery step of AI-Newton.
-
-🏁 Conclusion
+## Conclusion
 
 This project demonstrates that:
 
